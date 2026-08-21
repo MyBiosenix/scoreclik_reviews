@@ -91,7 +91,15 @@ const reviews = [
   },
 ];
 
-export default function CompanyReviewSummaryPage() {
+type ReviewSource = "ScoreClick" | "Trustpilot" | "Glassdoor";
+
+type CompanyReviewSummaryPageProps = {
+  source: ReviewSource;
+};
+
+export default function CompanyReviewSummaryPage({
+  source,
+}: CompanyReviewSummaryPageProps) {
   const [activeTab, setActiveTab] = useState("summary");
 
   return (
