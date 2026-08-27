@@ -127,6 +127,7 @@ export default function ReviewPage() {
           {/* RIGHT SIDEBAR */}
        
         </div>
+        
       </div>
        <div>
       <CompanyReviewSummaryPage

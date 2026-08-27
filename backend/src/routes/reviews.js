@@ -313,7 +313,7 @@ router.get('/:id/moderate', async (req, res) => {
           <a href="${(process.env.CLIENT_ORIGIN || 'http://localhost:3000')}/reviews" style="display: inline-block; margin-top: 16px; color: #3f007d; font-weight: 600; text-decoration: none;">Go to reviews dashboard →</a>
         </div>
       </body>
-    </html>
+    </html> 
   `;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {

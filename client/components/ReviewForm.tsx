@@ -80,7 +80,7 @@ export default function ReviewForm({
   onCreated,
   onClose,
 }: Props) {
-  const [companyName, setCompanyName] = useState('');
+  const [companyName, setCompanyName] = useState('Scoreclik Solutions');
   const [jobTitle, setJobTitle] = useState('');
 
   const [employmentStatus, setEmploymentStatus] =

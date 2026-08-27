@@ -172,7 +172,7 @@ export default function CompanyReviewSummaryPage({
               icon={<MessageCircle className="h-6 w-6" />}
               title="Replied to 36% of negative reviews"
               description={
-                <>
+                <> 
                   Typically replies within 2 weeks
                   <br />
                   <span className="mt-1 inline-block">
