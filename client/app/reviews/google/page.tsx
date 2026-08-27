@@ -693,13 +693,13 @@ function ReviewsComp() {
                 Cancel
               </button>
 
-              <button
-                type="button"
-                onClick={openReviewPage}
-                className="rounded-xl bg-[#ff5b02] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#e94f00]"
-              >
-                Write a Review
-              </button>
+                     <Link
+  href="/reviews/new"
+  className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#ff5b02] px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(255,91,2,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e94f00] hover:shadow-[0_14px_35px_rgba(255,91,2,0.28)] sm:w-auto"
+>
+  <MdReviews className="text-lg" />
+  Write a Review
+</Link>
             </div>
           </div>
         </div>
