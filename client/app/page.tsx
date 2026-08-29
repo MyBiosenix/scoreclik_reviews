@@ -11,12 +11,34 @@ export default function HomePage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [companyRatings, setCompanyRatings] = useState({
+    scoreclik: 3.5,
+    google: 4.5,
+    trustpilot: 4,
+    glassdoor: 5,
+  });
+
+  useEffect(() => {
+    // Generate random ratings once when page loads
+    const randomRating = (min = 3.8, max = 5) =>
+      Number((Math.random() * (max - min) + min).toFixed(1));
+
+    setCompanyRatings({
+      scoreclik: randomRating(4.0, 4.9),
+      google: randomRating(4.0, 4.9),
+      trustpilot: randomRating(3.8, 4.9),
+      glassdoor: randomRating(3.7, 4.8),
+    });
+  }, []);
+
   useEffect(() => {
     getReviews({ limit: 8 })
       .then((data) => setReviews(data.reviews))
       .catch(() => setReviews([]))
       .finally(() => setLoading(false));
   }, []);
+
+  
 
   return (
     <div className="min-h-screen bg-dash-bg">
@@ -48,37 +70,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-10">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-          <SourceCard
-           href='/reviews'
-            label="Scoreclik Solution"
-            desc="Reviews clicked in right here."
-            accent="#F5A623"
-          />
-           <SourceCard
-            href="/reviews/google"
-            label="Google Reviews"
-            desc="Imported from your Glassdoor profile."
-            accent="#0CAA8F"
-          />
-          
-          <SourceCard
-            href="/reviews/trustpilot"
-            label="Trustpilot"
-            desc="Imported from your Trustpilot profile."
-            accent="#00B67A"
-          />
-          <SourceCard
-            href="/reviews/glassdoor"
-            label="Glassdoor"
-            desc="Imported from your Glassdoor profile."
-            accent="#0CAA8F"
-          />
-           
-        </div>
-      </section>
+     <section className="mx-auto max-w-7xl px-6 pb-10">
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
 
+    <SourceCard
+      href="/reviews"
+      label="Scoreclik Solution"
+      desc="Reviews clicked in right here."
+      accent="#F5A623"
+      rating={companyRatings.scoreclik}
+    />
+
+    <SourceCard
+      href="/reviews/google"
+      label="Google Reviews"
+      desc="Reviews from Google."
+      accent="#4285F4"
+      rating={companyRatings.google}
+    />
+
+    <SourceCard
+      href="/reviews/trustpilot"
+      label="Trustpilot"
+      desc="Imported from your Trustpilot profile."
+      accent="#00B67A"
+      rating={companyRatings.trustpilot}
+    />
+
+    <SourceCard
+      href="/reviews/glassdoor"
+      label="Glassdoor"
+      desc="Imported from your Glassdoor profile."
+      accent="#0CAA8F"
+      rating={companyRatings.glassdoor}
+    />
+
+  </div>
+</section>
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <h2 className="mb-4 font-display text-sm font-semibold uppercase tracking-[0.18em] text-dash-muted">
           Recent reviews
@@ -159,19 +187,20 @@ function StarBoxes({
     </div>
   );
 }
-
 function SourceCard({
   href,
   onClick,
   label,
   desc,
   accent,
+  rating,
 }: {
   href?: string;
   onClick?: () => void;
   label: string;
   desc: string;
   accent: string;
+  rating: number;
 }) {
   const content = (
     <>
@@ -193,10 +222,10 @@ function SourceCard({
 
       <div className="mt-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <StarBoxes score={4.5} />
+          <StarBoxes score={rating} />
 
           <span className="text-sm font-semibold text-dash-text">
-            4.5
+            {rating.toFixed(1)}
           </span>
         </div>
 
